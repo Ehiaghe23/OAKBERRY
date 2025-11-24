@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Oakberry Real Estate Agency</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            playfair: ['"Playfair Display"', 'serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            primary: '#d4af37',
+            dark: '#1a1a1a',
+            muted: '#666666',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-poppins text-dark bg-gray-50">
+
+  <!-- Navigation (exactly the same as homepage) -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-lg">
+    <nav class="container mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <a href="index.html"><h1 class="text-3xl font-bold text-primary">Oakberry</h1></a>
+        <span class="text-sm text-gray-600">Real Estate Agency</span>
+      </div>
+      <ul class="hidden lg:flex items-center space-x-10 text-gray-700 font-medium">
+        <li><a href="index.html" class="hover:text-primary transition">Home</a></li>
+        <li><a href="learnmore.html" class="text-primary font-bold underline">About</a></li>
+        <li><a href="rent.html" class="hover:text-primary transition">Rent Properties</a></li>
+        <li><a href="#" class="hover:text-primary transition">Buy Properties</a></li>
+        <li><a href="#" class="hover:text-primary transition">Agents</a></li>
+        <li><a href="#" class="hover:text-primary transition">Contact</a></li>
+      </ul>
+      <button onclick="location.href='submit.html'" class="hidden lg:block bg-primary text-dark px-6 py-3 rounded-lg font-semibold hover:bg-yellow-500 transition">
+        Submit Property
+      </button>
+      <button class="lg:hidden text-2xl" id="menu-btn"><i class="fas fa-bars"></i></button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="h-screen flex items-center justify-center bg-gradient-to-br from-dark via-gray-900 to-dark text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-black opacity-60"></div>
+    <div class="container mx-auto px-6 text-center relative z-10">
+      <h1 class="text-5xl md:text-7xl font-playfair font-bold mb-6 leading-tight">
+        Welcome to <span class="text-primary">Oakberry</span>
+      </h1>
+      <p class="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed">
+        Luxury real estate redefined — built on trust, excellence, and a passion for helping you find the perfect home or investment.
+      </p>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="py-24 bg-white">
+    <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <h2 class="text-4xl md:text-5xl font-playfair font-bold mb-8 text-dark">Our Story</h2>
+        <p class="text-lg text-gray-700 leading-relaxed mb-6">
+          Founded in 2012 by a team of passionate real estate professionals, Oakberry started with one simple belief: <strong>every client deserves luxury treatment</strong> — no matter the budget.
+        </p>
+        <p class="text-lg text-gray-700 leading-relaxed mb-6">
+          Over the years, we’ve grown into one of Nigeria’s most trusted real estate agencies, helping thousands of families, investors, and young professionals secure beautiful homes in Lagos, Abuja, Enugu, Port Harcourt, and beyond.
+        </p>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          Today, we’re proud to combine cutting-edge technology with good old-fashioned personal service — because your peace of mind matters more than anything.
+        </p>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-2xl">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Oakberry Team at Work" class="w-full h-full object-cover transform hover:scale-105 transition duration-500">
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="py-24 bg-gray-100">
+    <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16">
+      <div class="bg-white p-12 rounded-2xl shadow-xl text-center">
+        <i class="fas fa-bullseye text-6xl text-primary mb-6"></i>
+        <h3 class="text-3xl font-playfair font-bold mb-4">Our Mission</h3>
+        <p class="text-gray-700 text-lg">
+          To make finding or selling a property stress-free, transparent, and exciting — delivering exceptional value at every step.
+        </p>
+      </div>
+      <div class="bg-white p-12 rounded-2xl shadow-xl text-center">
+        <i class="fas fa-eye text-6xl text-primary mb-6"></i>
+        <h3 class="text-3xl font-playfair font-bold mb-4">Our Vision</h3>
+        <p class="text-gray-700 text-lg">
+          To be the most trusted and loved real estate brand across Africa — one happy client at a time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="py-24 bg-white">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-playfair font-bold mb-16">Why Clients Choose Us</h2>
+      <div class="grid md:grid-cols-3 gap-12">
+        <div class="bg-gray-50 p-10 rounded-2xl hover:shadow-2xl transition">
+          <i class="fas fa-shield-alt text-6xl text-primary mb-6"></i>
+          <h3 class="text-2xl font-bold mb-4">Trust & Transparency</h3>
+          <p class="text-gray-600">No hidden fees. No fake listings. Just honest dealings.</p>
+        </div>
+        <div class="bg-gray-50 p-10 rounded-2xl hover:shadow-2xl transition">
+          <i class="fas fa-headset text-6xl text-primary mb-6"></i>
+          <h3 class="text-2xl font-bold mb-4">24/7 Support</h3>
+          <p class="text-gray-600">Call or WhatsApp anytime — we’re always here for you.</p>
+        </div>
+        <div class="bg-gray-50 p-10 rounded-2xl hover:shadow-2xl transition">
+          <i class="fas fa-trophy text-6xl text-primary mb-6"></i>
+          <h3 class="text-2xl font-bold mb-4">Proven Results</h3>
+          <p class="text-gray-600">Over 1,000 happy clients and counting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 bg-primary text-dark text-center">
+    <div class="container mx-auto px-6">
+      <h2 class="text-4xl md:text-6xl font-playfair font-bold mb-6">Ready to Work With Us?</h2>
+      <p class="text-xl mb-10 max-w-2xl mx-auto">Let’s help you find your dream home or sell your property fast and hassle-free.</p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center">
+        <a href="rent.html" class="bg-dark text-white px-10 py-4 rounded-lg font-bold text-lg hover:bg-gray-800 transition">Browse Rentals</a>
+        <a href="https://wa.me/2348008889999?text=Hi%20Oakberry!%20I%20want%20to%20know%20more%20about%20your%20services" class="bg-white text-dark border-2 border-dark px-10 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-16 border-t border-gray-800">
+    <div class="container mx-auto px-6 text-center">
+      <p class="text-3xl font-bold text-primary mb-4">Oakberry</p>
+      <p class="text-gray-400 mb-8">Your trusted real estate partner in Nigeria</p>
+      <p class="text-sm">© 2025 Oakberry Real Estate Agency. All rights reserved.</p>
+      <p class="text-xs text-gray-500 mt-6">Made with <i class="fas fa-heart text-red-500"></i> in Nigeria</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Script (same as your other pages) -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.createElement('div');
+    mobileMenu.innerHTML = `
+      <div id="mobile-menu" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center space-y-10 text-3xl font-medium hidden">
+        <button class="absolute top-8 right-8 text-5xl" onclick="this.parentElement.classList.add('hidden')">&times;</button>
+        <a href="index.html">Home</a>
+        <a href="learnmore.html" class="text-primary font-bold">About</a>
+        <a href="rent.html">Rent Properties</a>
+        <a href="#">Buy Properties</a>
+        <a href="#">Contact</a>
+        <button class="bg-primary text-dark px-12 py-4 rounded-lg text-xl" onclick="location.href='submit.html'">Submit Property</button>
+      </div>
+    `;
+    document.body.appendChild(mobileMenu);
+    menuBtn.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('hidden'));
+  </script>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/2348008889999?text=Hello%20Oakberry!%20I'm%20interested%20in%20your%20properties" 
+     class="fixed bottom-6 right-6 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl text-3xl z-40 hover:bg-green-600 transition"
+     target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>

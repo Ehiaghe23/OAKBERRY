@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Oakberry Real Estate</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            playfair: ['"Playfair Display"', 'serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            primary: '#d4af37',
+            dark: '#1a1a1a',
+            muted: '#666666',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-poppins text-dark bg-gray-50">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white shadow-lg">
+    <nav class="container mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="index.html" class="text-3xl font-bold text-primary">Oakberry</a>
+      <ul class="hidden lg:flex space-x-10 font-medium">
+        <li><a href="index.html" class="hover:text-primary">Home</a></li>
+        <li><a href="buy.html" class="hover:text-primary">Buy</a></li>
+        <li><a href="rent.html" class="hover:text-primary">Rent</a></li>
+        <li><a href="submit.html" class="hover:text-primary">Sell</a></li>
+        <li><a href="contact.html" class="text-primary font-bold">Contact</a></li>
+      </ul>
+      <button class="lg:hidden text-2xl" id="menu-btn"><i class="fas fa-bars"></i></button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="h-screen bg-gradient-to-br from-dark via-gray-900 to-dark flex items-center text-white relative">
+    <div class="absolute inset-0 bg-black opacity-70"></div>
+    <div class="container mx-auto px-6 text-center z-10">
+      <h1 class="text-5xl md:text-8xl font-playfair font-bold mb-6">Get In Touch</h1>
+      <p class="text-2xl md:text-3xl max-w-3xl mx-auto">We're here to help you find or sell your dream property</p>
+    </div>
+  </section>
+
+  <!-- Contact Info + Form -->
+  <section class="py-20 -mt-20">
+    <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16">
+
+      <!-- Contact Info -->
+      <div class="space-y-12">
+        <div class="bg-white rounded-3xl shadow-2xl p-10 text-center">
+          <div class="w-24 h-24 bg-primary text-dark rounded-full flex items-center justify-center mx-auto mb-6 text-5xl">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3 class="text-3xl font-bold mb-4">Call Us Now</h3>
+          <p class="text-5xl font-bold text-primary tracking-wider">+234 9161900032</p>
+          <p class="text-gray-600 mt-4">Available 24/7 • Speak directly with an agent</p>
+
+          <!-- Action Buttons -->
+          <div class="flex justify-center gap-6 mt-10">
+            <a href="tel:+2349161900032" 
+               class="bg-green-600 text-white px-10 py-5 rounded-xl font-bold text-xl hover:bg-green-700 transition flex items-center gap-3">
+              <i class="fas fa-phone"></i> Call Now
+            </a>
+            <a href="https://wa.me/2349161900032" target="_blank"
+               class="bg-green-500 text-white px-10 py-5 rounded-xl font-bold text-xl hover:bg-green-600 transition flex items-center gap-3">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-primary text-dark rounded-3xl p-10 text-center">
+          <h3 class="text-3xl font-bold mb-6">Other Ways to Reach Us</h3>
+          <div class="space-y-6 text-xl">
+            <p><i class="fas fa-envelope mr-4"></i> info@oakberry.com</p>
+            <p><i class="fas fa-map-marker-alt mr-4"></i> Lagos, Nigeria</p>
+            <p><i class="fas fa-clock mr-4"></i> Monday – Sunday: 24 Hours</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-white rounded-3xl shadow-2xl p-10">
+        <h2 class="text-4xl font-playfair font-bold mb-6">Send Us a Message</h2>
+        <form id="contactForm" class="space-y-8">
+          <input type="text" placeholder="Your Full Name" required class="w-full px-6 py-5 border-2 rounded-xl focus:border-primary focus:outline-none text-lg">
+          <input type="email" placeholder="Your Email" required class="w-full px-6 py-5 border-2 rounded-xl focus:border-primary focus:outline-none text-lg">
+          <input type="tel" placeholder="Your Phone Number" required class="w-full px-6 py-5 border-2 rounded-xl focus:border-primary focus:outline-none text-lg">
+          <textarea placeholder="Your Message" rows="6" required class="w-full px-6 py-5 border-2 rounded-xl focus:border-primary focus:outline-none text-lg"></textarea>
+          
+          <button type="button" onclick="sendMessage()"
+                  class="w-full bg-primary text-dark font-bold text-xl py-6 rounded-xl hover:bg-yellow-500 transition transform hover:scale-105">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-3xl p-12 max-w-lg text-center transform scale-95">
+      <div class="w-28 h-28 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8">
+        <i class="fas fa-check text-7xl text-green-600"></i>
+      </div>
+      <h2 class="text-5xl font-playfair font-bold mb-4">Message Sent!</h2>
+      <p class="text-3xl font-bold text-primary">Thank you for contacting us</p>
+      <p class="text-xl text-gray-700 mt-6">We’ll get back to you within 1 hour.</p>
+      <button onclick="document.getElementById('successModal').classList.add('hidden')"
+              class="mt-10 bg-primary text-dark px-12 py-5 rounded-xl font-bold text-xl hover:bg-yellow-500 transition">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-16 text-center">
+    <div class="container mx-auto px-6">
+      <h3 class="text-5xl font-bold text-primary mb-4">Oakberry</h3>
+      <p class="text-2xl">+234 9161900032</p>
+      <p class="text-gray-400 mt-6">&copy; 2025 Oakberry Real Estate. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function sendMessage() {
+      const form = document.getElementById('contactForm');
+      if (form.checkValidity()) {
+        document.getElementById('successModal').classList.remove('hidden');
+        form.reset();
+      } else {
+        alert("Please fill in all fields");
+      }
+    }
+  </script>
+</body>
+</html>
